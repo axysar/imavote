@@ -9,9 +9,21 @@ import {
   hardhat,
 } from "wagmi/chains";
 import { injected, walletConnect } from "wagmi/connectors";
+import { DEFAULT_CHAIN_ID } from "./contracts";
 
 const projectId = process.env.NEXT_PUBLIC_WC_PROJECT_ID ?? "";
 const alchemyKey = process.env.NEXT_PUBLIC_ALCHEMY_KEY ?? "";
+const supportedChains = [
+  sepolia,
+  arbitrumSepolia,
+  baseSepolia,
+  arbitrum,
+  base,
+  mainnet,
+  hardhat,
+];
+const defaultChain =
+  supportedChains.find(({ id }) => id === DEFAULT_CHAIN_ID) ?? sepolia;
 
 function alchemyRpc(network: string) {
   return alchemyKey
@@ -20,7 +32,10 @@ function alchemyRpc(network: string) {
 }
 
 export const wagmiConfig = createConfig({
-  chains: [sepolia, arbitrumSepolia, baseSepolia, arbitrum, base, mainnet, hardhat],
+  chains: [
+    defaultChain,
+    ...supportedChains.filter(({ id }) => id !== defaultChain.id),
+  ],
   ssr: true,
   connectors: [
     injected({ shimDisconnect: true }),
