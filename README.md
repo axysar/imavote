@@ -437,4 +437,4 @@ MIT License — see [LICENSE](./LICENSE) for details.
 
 ---
 
-Built with conviction by **AxAy Labs AB**
+Built with conviction by **Anilata AB**
