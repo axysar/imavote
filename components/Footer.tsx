@@ -90,7 +90,7 @@ export function Footer() {
       <div className="border-t border-white/5">
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-zinc-500">
-            © {year} AxAy Labs AB · Released under the MIT License.
+            © {year} Anilata AB · Released under the MIT License.
           </p>
           <p className="text-xs text-zinc-500">
             Built with Next.js, Wagmi, Viem and Solidity 0.8.20
